@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<body>
+    <head>
+</head>
+<style>
+
+
+.time{
+  color: rgb(0, 0, 0);
+    display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+#clock{
+  font-size: 1.3em;
+  font-weight: bold;
+  color: rgb(0, 0, 0);
+}
+
+</style>
+
+<body>
+  <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+        function updateClock() {
+            const now = new Date();
+
+            const day = now.toLocaleDateString("en-US", { weekday: "long" });
+
+            const h = String(now.getHours()).padStart(2, "0");
+            const m = String(now.getMinutes()).padStart(2, "0");
+            const s = String(now.getSeconds()).padStart(2, "0");
+
+            document.getElementById("clock").innerText =
+                day + " - " + h + ":" + m + ":" + s;
+        }
+
+        updateClock();                 // show immediately
+        setInterval(updateClock, 1000); // update every second
+
+    });
+    
+  </script>
+
+  <!-- ======== NAVBAR ======== -->
+      <div class="time">
+        <div id="clock"></div>
+        <div id="google_translate_element"></div>
+      </div>
+</body>
+</html>
